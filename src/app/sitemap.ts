@@ -3,7 +3,7 @@ import { MetadataRoute } from "next";
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const res = await fetch("http://localhost:300/api/articles")
+  const res = await fetch("http://localhost:3000/api/articles")
   const article = await res.json();
 
   const baseUrl = "https://onearticle.xyz"
