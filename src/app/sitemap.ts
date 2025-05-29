@@ -19,7 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/about`,
       lastModified: new Date(),
       changeFrequency: "monthly",
-      priority: 1,
+      priority: 0.5,
     },
     {
       url: `${baseUrl}/articles`,
@@ -29,7 +29,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     ...article.map((article: { slug: string; publishedAt: string }) => ({
       url: `${baseUrl}/articles/${article.slug}`,
-      lastModified: new Date(article.publishedAt)
+      lastModified: new Date(article.publishedAt),
+      changeFrequency: "yearly",
+      priority: 0.7, 
     }))
   ]
 }

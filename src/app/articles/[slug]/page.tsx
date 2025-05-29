@@ -1,20 +1,37 @@
-"use client" 
-import { useQuery } from "convex/react"
+import { fetchQuery } from "convex/nextjs"
 import { api } from "convex/_generated/api"
-import { useParams, notFound } from "next/navigation"
-import { Loader2 } from "lucide-react";
-import ReactMarkdown from "react-markdown"
+import { Metadata } from "next";
+import ArticleContent from "@/components/ArticleContent";
 
-export default function Page() {
-  const {slug} = useParams();
-  const article = useQuery(api.article.getBySlug, { slug: slug as string});
 
-  if (article === undefined) return <div className="flex items-center justify-center h-screen"><Loader2 className="animate-spin"/></div>
-  if (article === null) return notFound();
 
-  return(
-    <div className="py-12 mb-8 max-w-2xl mx-auto prose dark:prose-invert">
-      <ReactMarkdown>{article.content}</ReactMarkdown>
-    </div> 
-  )
+type Props = {
+  params: Promise<{ slug: string }>;
+};
+
+export async function generateMetadata({ params}: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const article = await fetchQuery(api.article.getBySlug, { slug });  
+
+  if (!article) {
+    return {
+      title: "Not Found",
+      description: "This article does not exist."
+    }
+  }
+
+  return {
+    title: article.title,
+    description: article.description,
+  }
 }
+
+type PageProps = {
+  params: Promise<{ slug: string }>;
+};
+
+export default async function Page({params}: PageProps) {
+  const { slug } = await params;
+  return <ArticleContent slug={slug}/>
+}
+
