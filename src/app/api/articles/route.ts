@@ -3,7 +3,7 @@ import { fetchQuery } from "convex/nextjs"
 
 export async function GET() {
   try {
-    const articles = await fetchQuery(api.article.get, {});
+    const articles = await fetchQuery(api.article.getForSitemap, {});
     
     return Response.json(articles, {
       headers: {

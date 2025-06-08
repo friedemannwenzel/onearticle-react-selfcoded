@@ -8,6 +8,19 @@ export const get = query({
   },
 });
 
+export const getForSitemap = query({
+  args: {},
+  handler: async (ctx) => {
+    const articles = await ctx.db.query("article").collect();
+    return articles.map((article) => ({
+      slug: article.slug,
+      // Assuming 'publishedAt' is a timestamp field on your article document.
+      // If not, you might want to use article._creationTime
+      publishedAt: article.publishedAt, 
+    }));
+  },
+});
+
 export const getBySlug = query({
   args: { slug: v.string() },
   handler: async (ctx, args) => {
