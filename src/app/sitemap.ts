@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 
-export const dynamic = "force-dynamic";
-
+// Revalidate sitemap once per hour (3600 seconds)
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.onearticle.xyz"; 
@@ -23,19 +23,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages = [
     {
       url: `${baseUrl}/`,
-      lastModified: new Date(),
+      lastModified: new Date().toISOString(),
       changeFrequency: "daily" as const,
       priority: 1,
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: new Date(),
+      lastModified: new Date().toISOString(),
       changeFrequency: "monthly" as const,
       priority: 0.5,
     },
     {
       url: `${baseUrl}/articles`,
-      lastModified: new Date(),
+      lastModified: new Date().toISOString(),
       changeFrequency: "daily" as const,
       priority: 1,
     },
@@ -43,7 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const articlePages = articles.map((article) => ({
     url: `${baseUrl}/articles/${article.slug}`,
-    lastModified: new Date(article.publishedAt),
+    lastModified: new Date(article.publishedAt).toISOString(),
     changeFrequency: "yearly" as const,
     priority: 0.7, 
   }));
